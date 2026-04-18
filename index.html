@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tom Stephen — Formal Semanticist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --paper: #f7f3eb;
+      --ink:   #1c1a17;
+      --fade:  #5a5650;
+      --rule:  #c8bfb0;
+      --max:   720px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Courier Prime', 'Courier New', monospace;
+      font-size: 1rem;
+      line-height: 1.75;
+      padding: 0 1.25rem;
+    }
+
+    /* ── Layout ── */
+    .page {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 4rem 0 6rem;
+    }
+
+    /* ── Nav ── */
+    nav {
+      display: flex;
+      gap: 1.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 3.5rem;
+      font-family: 'Special Elite', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      color: var(--fade);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--rule);
+      padding-bottom: 1px;
+      transition: color 0.15s;
+    }
+    nav a:hover { color: var(--ink); }
+
+    /* ── Header ── */
+    header { margin-bottom: 3rem; }
+
+    header h1 {
+      font-family: 'Special Elite', serif;
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+
+    header .subtitle {
+      font-size: 0.95rem;
+      color: var(--fade);
+      letter-spacing: 0.03em;
+    }
+
+    header .subtitle span { color: var(--ink); }
+
+    /* ── Sections ── */
+    section { margin-bottom: 3.5rem; }
+
+    section + section { padding-top: 2.5rem; border-top: 1px solid var(--rule); }
+
+    h2 {
+      font-family: 'Special Elite', serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      color: var(--fade);
+    }
+
+    h2::before { content: '§ '; opacity: 0.4; }
+
+    p { margin-bottom: 1rem; }
+    p:last-child { margin-bottom: 0; }
+
+    /* ── Research interests ── */
+    ul.interests {
+      list-style: none;
+      padding: 0;
+    }
+    ul.interests li {
+      padding-left: 1.5rem;
+      position: relative;
+      margin-bottom: 0.4rem;
+    }
+    ul.interests li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--rule);
+    }
+
+    /* ── Presentations ── */
+    .entries { list-style: none; padding: 0; }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 3.5rem 1fr;
+      gap: 0 1rem;
+      margin-bottom: 1.1rem;
+      align-items: baseline;
+    }
+
+    .entry .year {
+      color: var(--fade);
+      font-size: 0.85rem;
+      text-align: right;
+      padding-top: 0.05rem;
+    }
+
+    .entry .title { font-style: italic; }
+    .entry .venue { font-size: 0.88rem; color: var(--fade); }
+
+    /* ── Teaching table ── */
+    .teaching-block { margin-bottom: 1.5rem; }
+    .teaching-block h3 {
+      font-family: 'Special Elite', serif;
+      font-weight: 400;
+      font-size: 0.92rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+    .teaching-block ul {
+      list-style: none;
+      padding: 0;
+    }
+    .teaching-block li {
+      padding-left: 1.5rem;
+      position: relative;
+      font-size: 0.93rem;
+      margin-bottom: 0.25rem;
+    }
+    .teaching-block li::before {
+      content: '·';
+      position: absolute;
+      left: 0.5rem;
+      color: var(--rule);
+    }
+
+    /* ── Contact ── */
+    .contact-line {
+      display: flex;
+      gap: 0.6rem;
+      align-items: baseline;
+      margin-bottom: 0.5rem;
+      font-size: 0.93rem;
+    }
+    .contact-line .label {
+      color: var(--fade);
+      min-width: 5rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .contact-line a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--rule);
+    }
+    .contact-line a:hover { border-bottom-color: var(--ink); }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--rule);
+      padding-top: 1.5rem;
+      margin-top: 4rem;
+      font-size: 0.78rem;
+      color: var(--rule);
+      text-align: center;
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 480px) {
+      nav { gap: 1rem; }
+      .entry { grid-template-columns: 2.8rem 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#research">Research</a>
+    <a href="#presentations">Presentations</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <header>
+    <h1>Tom Stephen</h1>
+    <p class="subtitle">
+      <span>Formal Semanticist</span> &nbsp;·&nbsp;
+      Trinity College Dublin
+    </p>
+  </header>
+
+  <!-- ── About ── -->
+  <section id="about">
+    <h2>About</h2>
+    <p>
+      I am a formal semanticist at Trinity College Dublin, where I hold a
+      fellowship position. Previously I was a Lecturer in Semantics at Queen
+      Mary University of London. I received my PhD in Linguistics from the
+      University of Edinburgh in 2023, supervised by Robert Truswell, Bryan
+      Pickel, and Wataru Uegaki.
+    </p>
+    <p>
+      My work sits at the intersection of formal semantics, the syntax–semantics
+      interface, and the philosophy of language. I am interested in what
+      linguistic structure reveals about cognition, and in applying formal tools
+      to longstanding puzzles about meaning, embedding, and composition.
+    </p>
+    <p>My research interests include:</p>
+    <ul class="interests">
+      <li>Semantics of finite clausal embedding and argument structure</li>
+      <li>The syntax–semantics interface</li>
+      <li>Connections between linguistic theory and philosophy of language</li>
+      <li>Grammar and cognition</li>
+      <li>Mechanistic interpretation of large language models</li>
+      <li>Evolution of compositionality in natural languages</li>
+    </ul>
+    <p style="margin-top:1rem;">
+      I am also the developer of
+      <strong>DACE</strong> (Dictionary of Alternations in Clause Embedding),
+      an online resource for English clause-embedding predicates.
+    </p>
+  </section>
+
+  <!-- ── Research ── -->
+  <section id="research">
+    <h2>Research</h2>
+    <p>
+      My current work focuses on the semantics of propositional attitude reports,
+      clausal embedding crosslinguistically, and formal approaches to
+      compositionality. I serve as a reviewer for Oxford University Press,
+      Amsterdam Colloquium, and the Western Canadian Philosophy Association.
+    </p>
+    <p>
+      I have also worked as a research assistant with the University of Göttingen
+      and the Norwegian University of Science and Technology.
+    </p>
+  </section>
+
+  <!-- ── Presentations ── -->
+  <section id="presentations">
+    <h2>Selected Presentations</h2>
+    <ul class="entries">
+
+      <li class="entry">
+        <span class="year">2026</span>
+        <div>
+          <div class="title">Nominal and Clausal Relationships</div>
+          <div class="venue">The Nature and Objects of Thought and Assertion · University of Glasgow</div>
+        </div>
+      </li>
+
+      <li class="entry">
+        <span class="year">2025</span>
+        <div>
+          <div class="title">Why Propositional Attitude Reports are neither Propositional, Attitudes, nor Reports</div>
+          <div class="venue">Philosophy Colloquium Series · University of Alberta</div>
+        </div>
+      </li>
+
+      <li class="entry">
+        <span class="year">2025</span>
+        <div>
+          <div class="title">Analysis of Mandarin Chinese experiential marker <em>-Guo</em></div>
+          <div class="venue">Fourth International Conference on Formal Approaches to Meaning in Chinese · University of Hong Kong
+            <br><span style="font-style:normal;">with Nan Wang and Fausto Carcassi</span></div>
+        </div>
+      </li>
+
+      <li class="entry">
+        <span class="year">2025</span>
+        <div>
+          <div class="title">How (not) to embed a clause: Evidence from semantic puzzles</div>
+          <div class="venue">TRISS Seminar Series · Trinity College Dublin</div>
+        </div>
+      </li>
+
+      <li class="entry">
+        <span class="year">2024</span>
+        <div>
+          <div class="title">Communication-related factive gaps and the clausal embedding landscape</div>
+          <div class="venue">London Semantics Day</div>
+        </div>
+      </li>
+
+      <li class="entry">
+        <span class="year">2023</span>
+        <div>
+          <div class="title">Identity and content for clausal phrases in copular constructions</div>
+          <div class="venue">Syntax and Semantics Research Group · Queen Mary University of London</div>
+        </div>
+      </li>
+
+      <li class="entry">
+        <span class="year">2022</span>
+        <div>
+          <div class="title">Edinburgh Meaning Sciences Group</div>
+          <div class="venue">University of Edinburgh</div>
+        </div>
+      </li>
+
+      <li class="entry">
+        <span class="year">2019</span>
+        <div>
+          <div class="title">Semantics of embedded wh-questions</div>
+          <div class="venue">London Semantics Symposium</div>
+        </div>
+      </li>
+
+    </ul>
+  </section>
+
+  <!-- ── Teaching ── -->
+  <section id="teaching">
+    <h2>Teaching</h2>
+
+    <div class="teaching-block">
+      <h3>Trinity College Dublin</h3>
+      <ul>
+        <li>Semantics I, II, III</li>
+        <li>Pragmatics I, II</li>
+        <li>Linguistic Pragmatics (postgraduate)</li>
+        <li>Describing Meaning (postgraduate)</li>
+        <li>Scalar Implicature · Presuppositions · Model Theory and Indirect Semantics · Modality</li>
+      </ul>
+    </div>
+
+    <div class="teaching-block">
+      <h3>Queen Mary University of London</h3>
+      <ul>
+        <li>Introduction to Semantics · Syntax II · Meaning in the Real World</li>
+        <li>Formal Semantics · Research Practicum (postgraduate)</li>
+      </ul>
+    </div>
+
+    <div class="teaching-block">
+      <h3>University of Edinburgh</h3>
+      <ul>
+        <li>Logic 1 · Puzzles and Paradoxes (lecturer)</li>
+        <li>Mind Matter and Language · LEL 1A/1B · Introduction to Syntax · Semantic Theory (tutor)</li>
+      </ul>
+    </div>
+
+    <div class="teaching-block">
+      <h3>Summer School</h3>
+      <ul>
+        <li><strong>ESSLLI 2026</strong> (Prague) — "The Function of Composition," with Fausto Carcassi</li>
+      </ul>
+    </div>
+
+    <p style="margin-top:0.75rem; font-size:0.9rem; color:var(--fade);">
+      Five graduate theses supervised at Trinity College Dublin (2024–present),
+      covering syntax, pragmatics, and computational linguistics.
+    </p>
+  </section>
+
+  <!-- ── Contact ── -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact-line">
+      <span class="label">Email</span>
+      <a href="mailto:tmurrays@tcd.ie">tmurrays@tcd.ie</a>
+    </div>
+    <div class="contact-line">
+      <span class="label">Institution</span>
+      <span>School of Linguistic, Speech and Communication Sciences<br>Trinity College Dublin, Dublin 2, Ireland</span>
+    </div>
+    <div class="contact-line" style="margin-top:0.75rem;">
+      <span class="label">Web</span>
+      <a href="https://tom-stephen.com" target="_blank" rel="noopener">tom-stephen.com</a>
+    </div>
+  </section>
+
+  <footer>
+    Tom Stephen &nbsp;·&nbsp; Trinity College Dublin &nbsp;·&nbsp; tmurrays@tcd.ie
+  </footer>
+
+</div>
+</body>
+</html>
